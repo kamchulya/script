@@ -1,0 +1,162 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:1rem 0;font-family:var(--font-sans)}
+.step{margin-bottom:1.25rem}
+.step-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;cursor:pointer;user-select:none}
+.step-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.step-title{font-size:14px;font-weight:500;color:var(--color-text-primary);flex:1}
+.step-badge{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-left:38px}
+.bubble{background:var(--color-background-secondary);border-radius:12px 12px 12px 2px;padding:10px 14px;font-size:13px;line-height:1.6;color:var(--color-text-primary);margin-bottom:8px;display:inline-block;max-width:92%}
+.bubble.us{background:#E8E4F8;border-radius:12px 12px 2px 12px;color:#26215C}
+.label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.objection{margin-top:10px;border-top:0.5px solid var(--color-border-tertiary);padding-top:10px}
+.obj-q{font-size:12px;font-weight:500;color:#854F0B;background:#FAEEDA;padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:6px}
+.tip{font-size:12px;color:var(--color-text-secondary);background:var(--color-background-secondary);border-left:2px solid #7F77DD;padding:6px 10px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;margin-top:8px}
+.copy-btn{font-size:11px;padding:3px 10px;border:0.5px solid var(--color-border-secondary);border-radius:20px;background:transparent;color:var(--color-text-secondary);cursor:pointer;float:right;margin-top:-2px}
+.copy-btn:hover{background:var(--color-background-secondary)}
+.toggle{font-size:12px;color:var(--color-text-secondary);cursor:pointer;margin-left:auto;padding:2px 8px;border:0.5px solid var(--color-border-tertiary);border-radius:20px}
+.collapsible{display:block}
+.price-box{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.price-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;font-size:12px}
+.price-card .amount{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.price-card .desc{color:var(--color-text-secondary)}
+</style>
+
+<div class="wrap">
+
+<div style="background:#EEEDFE;border-radius:var(--border-radius-lg);padding:12px 16px;margin-bottom:1.5rem;display:flex;align-items:center;gap:10px">
+  <span style="font-size:13px;font-weight:500;color:#3C3489">Скрипт продаж — Инстаграм → WhatsApp</span>
+  <span style="font-size:11px;color:#534AB7;margin-left:auto">Продукт: чат-бот + меню/каталог/лендинг · 80 000 ₸ + 15 000 ₸/мес</span>
+</div>
+
+<div class="step">
+  <div class="step-header">
+    <div class="step-num" style="background:#EEEDFE;color:#534AB7">1</div>
+    <span class="step-title">Первое сообщение — знакомство</span>
+    <span class="step-badge" style="background:#E1F5EE;color:#0F6E56">холодный контакт</span>
+  </div>
+  <div class="card">
+    <div class="label">Менеджер пишет <button class="copy-btn" onclick="copyText('msg1')">скопировать</button></div>
+    <div class="bubble" id="msg1">Здравствуйте! Увидела ваш профиль — у вас хороший бизнес 👍 Меня зовут [имя], занимаюсь автоматизацией для бизнеса в Инстаграм. Можно задать один вопрос?</div>
+    <div class="tip">Просто "Здравствуйте" — ждём ответа. Не пишем сразу про бота — это отпугивает. Цель этого шага: получить "да, спрашивайте"</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-header">
+    <div class="step-num" style="background:#EEEDFE;color:#534AB7">2</div>
+    <span class="step-title">Они ответили — задаём вопрос-крючок</span>
+    <span class="step-badge" style="background:#E1F5EE;color:#0F6E56">есть контакт</span>
+  </div>
+  <div class="card">
+    <div class="label">Они пишут что-то вроде "да" / "слушаю" / "здравствуйте"</div>
+    <div class="bubble us" style="margin-top:8px">Да, спрашивайте</div>
+    <div class="label" style="margin-top:12px">Менеджер отвечает <button class="copy-btn" onclick="copyText('msg2')">скопировать</button></div>
+    <div class="bubble" id="msg2">Скажите, у вас часто клиенты в Директ или WhatsApp спрашивают цены, меню, наличие? Приходится отвечать вручную каждому?</div>
+    <div class="tip">Это вопрос про боль — почти все бизнесы ответят "да". Не говорим про бота до этого момента.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-header">
+    <div class="step-num" style="background:#EEEDFE;color:#534AB7">3</div>
+    <span class="step-title">Они подтвердили боль — презентуем решение</span>
+    <span class="step-badge" style="background:#FAEEDA;color:#854F0B">ключевой момент</span>
+  </div>
+  <div class="card">
+    <div class="label">Если ответили "да" / "конечно" / "постоянно" <button class="copy-btn" onclick="copyText('msg3')">скопировать</button></div>
+    <div class="bubble" id="msg3">Именно с этим я и помогаю! Я создаю чат-бота, который сам отвечает на все типовые вопросы 24/7 — цены, меню, запись, адрес. Клиент написал — бот сразу ответил, пока вы спите 😊
+
+Плюс делаю онлайн-меню / каталог / мини-сайт под ваш бизнес — всё в одном пакете.
+
+Удобно будет, если я скину подробности в WhatsApp? Там покажу примеры готовых ботов.</div>
+    <div class="tip">Переводим в WhatsApp — там легче показать примеры и закрыть сделку голосом или сообщениями.</div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-header">
+    <div class="step-num" style="background:#EEEDFE;color:#534AB7">4</div>
+    <span class="step-title">В WhatsApp — первое сообщение</span>
+    <span class="step-badge" style="background:#E1F5EE;color:#0F6E56">тёплый лид</span>
+  </div>
+  <div class="card">
+    <div class="label">Сразу после перехода в WA <button class="copy-btn" onclick="copyText('msg4')">скопировать</button></div>
+    <div class="bubble" id="msg4">Добрый день! Это [имя], писала вам в Инстаграм 😊
+
+Смотрите, что вы получаете:
+
+— Чат-бот, который отвечает клиентам автоматически (цены, запись, FAQ)
+— [Онлайн-меню / каталог товаров / мини-сайт визитка] — под ваш бизнес
+— Настройка и запуск под ключ
+
+Стоимость: 80 000 ₸ единоразово + 15 000 ₸/месяц (обслуживание).
+
+Вот примеры: [ссылка на примеры]
+
+Когда удобно коротко пообщаться или ответить на вопросы?</div>
+    <div class="price-box">
+      <div class="price-card"><div class="amount">80 000 ₸</div><div class="desc">разработка + запуск</div></div>
+      <div class="price-card"><div class="amount">15 000 ₸/мес</div><div class="desc">поддержка и хостинг</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-header">
+    <div class="step-num" style="background:#FCEBEB;color:#A32D2D">!</div>
+    <span class="step-title">Работа с возражениями</span>
+    <span class="step-badge" style="background:#FCEBEB;color:#A32D2D">частые ответы</span>
+  </div>
+  <div class="card">
+
+    <div class="objection">
+      <div class="obj-q">«Сколько стоит?»</div><br>
+      <div class="bubble" id="obj1">80 000 ₸ — это разработка и запуск под ключ. Плюс 15 000 ₸ в месяц — это обслуживание, чтобы бот работал стабильно. Давайте я скину всё в WhatsApp с примерами — там нагляднее?</div>
+      <button class="copy-btn" onclick="copyText('obj1')" style="float:none;display:block;margin-top:4px">скопировать</button>
+    </div>
+
+    <div class="objection">
+      <div class="obj-q">«Мне не нужно / у меня уже есть»</div><br>
+      <div class="bubble" id="obj2">Понятно, не буду настаивать! Если вдруг понадобится автоматизация или что-то изменится — напишите, всегда помогу 😊</div>
+      <button class="copy-btn" onclick="copyText('obj2')" style="float:none;display:block;margin-top:4px">скопировать</button>
+      <div class="tip">Не давим. Оставляем хорошее впечатление — иногда возвращаются через месяц.</div>
+    </div>
+
+    <div class="objection">
+      <div class="obj-q">«Дорого»</div><br>
+      <div class="bubble" id="obj3">Понимаю! Давайте так — бот окупается за 1-2 месяца, потому что вы перестаёте тратить время на ответы вручную. 80 000 ₸ это разовая инвестиция. Хотите, расскажу подробнее как это работает у других [ниша] в [город]?</div>
+      <button class="copy-btn" onclick="copyText('obj3')" style="float:none;display:block;margin-top:4px">скопировать</button>
+    </div>
+
+    <div class="objection">
+      <div class="obj-q">«Подумаю»</div><br>
+      <div class="bubble" id="obj4">Конечно, не тороплю! Могу скинуть примеры ботов для [ниша] — чтобы было что посмотреть пока думаете. Куда удобнее, в WhatsApp?</div>
+      <button class="copy-btn" onclick="copyText('obj4')" style="float:none;display:block;margin-top:4px">скопировать</button>
+      <div class="tip">Цель — перевести в WhatsApp, даже если не купили сейчас. Там теплее закрывается.</div>
+    </div>
+
+    <div class="objection">
+      <div class="obj-q">«Что входит в 15 000 ₸/месяц?»</div><br>
+      <div class="bubble" id="obj5">Это оплата платформы, на которой работает бот, плюс техподдержка — если нужно что-то изменить, добавить новые вопросы-ответы. Бот работает 24/7, я слежу чтобы всё было стабильно.</div>
+      <button class="copy-btn" onclick="copyText('obj5')" style="float:none;display:block;margin-top:4px">скопировать</button>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+<script>
+function copyText(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const txt=el.innerText.trim();
+  navigator.clipboard.writeText(txt).then(()=>{
+    const btns=document.querySelectorAll('.copy-btn');
+    btns.forEach(b=>{if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes(id)){b.textContent='скопировано!';setTimeout(()=>b.textContent='скопировать',1500);}});
+  });
+}
+</script>
